@@ -1,0 +1,31 @@
+name: fuzz
+
+on:
+  pull_request:
+    branches: ["**"]
+  push:
+    branches: ["master"]
+  schedule:
+    - cron: '30 5 * * 6'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      FUZZ_SECONDS: ${{ github.event_name == 'schedule' && '1800' || '60' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and run parser fuzz target
+        run: sh tests/run_fuzz.sh
