@@ -30,10 +30,10 @@
 // Lifetime: owned by the window (destroy handler). Worker threads only touch it
 // through ref_win(), which keeps it alive until unref_win().
 struct WinCtx {
-	GtkWindow **slot;
-	GtkBuilder *builder;
-	guint timeout_id;
-	unsigned gen;
+	GtkWindow **slot = nullptr;
+	GtkBuilder *builder = nullptr;
+	guint timeout_id = 0;
+	unsigned gen = 0;
 	std::atomic<int> refs{1};
 	std::mutex m;
 	bool dead = false;
@@ -266,7 +266,7 @@ void	on_OK_clicked (GtkButton *b, gpointer user_data) {
 }
 
 void set_chooser_color(GtkColorButton *chooser, const char *hexColor ){
-	int red,green,blue;
+	unsigned int red, green, blue;
 	sscanf(hexColor, "#%02x%02x%02x", &red, &green, &blue);
 	double Double_red = red;
 	Double_red = Double_red/255;
@@ -449,7 +449,7 @@ string specialtoplus(string text) {;
     return result;
 }
 
-struct PopulateJob { GtkTreeStore *store; vector<string> songs; string source; unsigned gen; WinCtx *win; };
+struct PopulateJob { GtkTreeStore *store = nullptr; vector<string> songs; string source; unsigned gen = 0; WinCtx *win = nullptr; };
 
 static gboolean populate_idle(gpointer p) {
 	PopulateJob *j = static_cast<PopulateJob *>(p);
@@ -794,7 +794,7 @@ string apply_offset(string lyrics) {
 		line = lyrics.substr(start, end - start);
 		int negative_or_not = 1;
 		if (!line.empty() && line.at(0) == '-') {
-			line = line.substr(1, -1);
+			line = line.substr(1);
 			negative_or_not = -1;
 		}
 

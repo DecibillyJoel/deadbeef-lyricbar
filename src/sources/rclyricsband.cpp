@@ -79,14 +79,14 @@ struct parsed_lyrics rclyricsband_lyrics_downloader(string url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics rclyricsband(string song,string artist){
+struct parsed_lyrics rclyricsband(string artist,string song){
 	vector<string> results;
 	cout << "Artist: " << artist << "\n";
 	cout << "Song: " << song << "\n";
 	results = rclyricsband_get_songs(song, artist);
 	struct parsed_lyrics string_lyrics = {"",true};
 	
-	if (results.size() > 1){
+	if (results.size() > 3){
 		string_lyrics = rclyricsband_lyrics_downloader(results[3]);
 		cout << string_lyrics.lyrics << "\n";
 	}

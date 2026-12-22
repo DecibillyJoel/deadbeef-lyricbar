@@ -117,7 +117,7 @@ struct parsed_lyrics megalobiz_lyrics_downloader(string partial_url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics megalobiz(string song,string artist) {
+struct parsed_lyrics megalobiz(string artist,string song) {
 
 	vector<string> results;
 	

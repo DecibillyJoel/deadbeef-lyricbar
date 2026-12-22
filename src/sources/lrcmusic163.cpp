@@ -219,7 +219,7 @@ struct parsed_lyrics music_163_lyrics_downloader(string trackid) {
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics music_163(string song,string artist) {
+struct parsed_lyrics music_163(string artist,string song) {
 
 	vector<string> songs_list = music_163_get_songs(song, artist);
 
@@ -228,7 +228,7 @@ struct parsed_lyrics music_163(string song,string artist) {
 //	}
 //	Download first result:
 	struct parsed_lyrics string_lyrics = {"",false};
-	if (songs_list.size() > 1){
+	if (songs_list.size() > 3){
 		string_lyrics = music_163_lyrics_downloader(songs_list[3]);
 	}
 	return string_lyrics;

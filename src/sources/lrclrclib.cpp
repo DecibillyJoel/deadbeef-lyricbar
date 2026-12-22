@@ -44,7 +44,7 @@ struct parsed_lyrics lrclib_lyrics_downloader(string trackid) {
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics lrclib(string song, string artist, string album) {
+struct parsed_lyrics lrclib(string artist, string song, string album) {
 
 	vector<string> songs_list = lrclib_get_songs(song, artist, album, 0);
 

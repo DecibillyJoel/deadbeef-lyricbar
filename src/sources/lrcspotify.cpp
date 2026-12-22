@@ -169,7 +169,7 @@ struct parsed_lyrics spotify_lyrics_downloader(string trackid){
 
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics spotify(string song,string artist) {
+struct parsed_lyrics spotify(string artist,string song) {
 
 	vector<string> songs_list = spotify_get_songs(song,artist);
 

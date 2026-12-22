@@ -276,7 +276,7 @@ static string strip_inline_word_times(const string &t) {   // enhanced LRC: <00:
 // Canonicalises to "[mm:ss.xx]text" lines sorted by time (metadata and untimed lines dropped).
 // If no timestamps exist at all, returns the cleaned plain lines instead.
 static string normalize_impl(const string &in, size_t &ts_lines, size_t &plain_lines, double *first, double *last) {
-	struct Entry { double t; string text; };
+	struct Entry { double t = 0; string text; };
 	vector<Entry> timed;
 	vector<string> plain;
 	ts_lines = plain_lines = 0;

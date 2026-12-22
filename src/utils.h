@@ -25,7 +25,7 @@ struct id3v2_tag {
 
 struct parsed_lyrics{
 	std::string lyrics;
-	bool sync;
+	bool sync = false;
 };
 
 struct sync{

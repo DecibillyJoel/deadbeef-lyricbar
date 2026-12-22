@@ -66,14 +66,14 @@ struct parsed_lyrics azlyrics_lyrics_downloader(string url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics azlyrics(string song,string artist) {
+struct parsed_lyrics azlyrics(string artist,string song) {
 
 	struct parsed_lyrics string_lyrics = {"",false};
 	vector<string> results;
 	results = azlyrics_get_songs(song, artist);
 	
 //	Download first result:
-	if (results.size() > 1){
+	if (results.size() > 3){
 		string_lyrics = azlyrics_lyrics_downloader(results[3]);
 	}
 

@@ -53,7 +53,7 @@ struct Value {
 namespace detail {
 
 struct Parser {
-	const char *p, *e;
+	const char *p = nullptr, *e = nullptr;
 	bool ok = true;
 
 	void ws() { while (p < e && (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')) p++; }
