@@ -21,7 +21,7 @@ cat > "$tmp/src/utils.h" <<'H'
 #include <vector>
 #include "../curl/curl.h"
 struct parsed_lyrics { std::string lyrics; bool sync; };
-std::string text_downloader(curl_slist *slist, std::string url, std::string post);
+std::string text_downloader(curl_slist *slist, const std::string &url, const std::string &post);
 std::string urlencode(const std::string &s);
 H
 cd "$tmp"

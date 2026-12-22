@@ -26,7 +26,7 @@ int countFreq(string& pat, string& txt)
     return res;
 }
 
-vector<string> megalobiz_get_songs(string song,string artist){
+vector<string> megalobiz_get_songs(const string &song, const string &artist){
 	string artist_and_song;
 	string bulk_results;
 	vector<string> results;
@@ -88,7 +88,7 @@ vector<string> megalobiz_get_songs(string song,string artist){
 
 }
 
-struct parsed_lyrics megalobiz_lyrics_downloader(string partial_url){
+struct parsed_lyrics megalobiz_lyrics_downloader(const string &partial_url){
 	vector<string> results;
 	struct curl_slist *slist = NULL;
 	string string_lyrics = "";
@@ -117,7 +117,7 @@ struct parsed_lyrics megalobiz_lyrics_downloader(string partial_url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics megalobiz(string artist,string song) {
+struct parsed_lyrics megalobiz(const string &artist, const string &song) {
 
 	vector<string> results;
 	

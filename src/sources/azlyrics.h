@@ -11,10 +11,10 @@ using namespace std;
 
 extern bool syncedlyrics;
 
-vector<string> azlyrics_get_songs(string song,string artist);
+vector<string> azlyrics_get_songs(const string &song, const string &artist);
 
-struct parsed_lyrics azlyrics(string artist, string song);
+struct parsed_lyrics azlyrics(const string &artist, const string &song);
 
-struct parsed_lyrics azlyrics_lyrics_downloader(string trackid);
+struct parsed_lyrics azlyrics_lyrics_downloader(const string &trackid);
 
 #endif

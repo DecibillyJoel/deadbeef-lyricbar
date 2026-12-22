@@ -17,7 +17,7 @@ static struct curl_slist *lrclib_headers() {
 }
 
 // Returns [artist, track, album, id] groups, which is what the search window expects.
-vector<string> lrclib_get_songs(string song, string artist, string album, int duration) {
+vector<string> lrclib_get_songs(const string &song, const string &artist, const string &album, int duration) {
 	vector<string> artists_and_songs;
 	string url = "https://lrclib.net/api/search?artist_name=" + urlencode(artist) + "&track_name=" + urlencode(song);
 	if (album != "") url += "&album_name=" + urlencode(album);
@@ -36,7 +36,7 @@ vector<string> lrclib_get_songs(string song, string artist, string album, int du
 	return artists_and_songs;
 }
 
-struct parsed_lyrics lrclib_lyrics_downloader(string trackid) {
+struct parsed_lyrics lrclib_lyrics_downloader(const string &trackid) {
 	mj::Value v = mj::parse(text_downloader(lrclib_headers(), "https://lrclib.net/api/get/" + trackid, ""));
 	string synced_lyrics = v["syncedLyrics"].str();
 	if (!synced_lyrics.empty()) return {synced_lyrics, true};
@@ -44,7 +44,7 @@ struct parsed_lyrics lrclib_lyrics_downloader(string trackid) {
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics lrclib(string artist, string song, string album) {
+struct parsed_lyrics lrclib(const string &artist, const string &song, const string &album) {
 
 	vector<string> songs_list = lrclib_get_songs(song, artist, album, 0);
 

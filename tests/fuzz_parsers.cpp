@@ -10,7 +10,7 @@
 
 // Stubs so the pure parsers link without libcurl or the GTK front end.
 struct curl_slist;
-std::string text_downloader(curl_slist *, std::string, std::string) { return {}; }
+std::string text_downloader(curl_slist *, const std::string &, const std::string &) { return {}; }
 std::string urlencode(const std::string &s) { return s; }
 
 static void walk(const mj::Value &v, int depth) {

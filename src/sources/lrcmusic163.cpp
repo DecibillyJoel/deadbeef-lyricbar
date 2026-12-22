@@ -11,7 +11,7 @@
 
 using namespace std;
 
-vector<string> inside_brackets(string input, char start_bracket, char finish_bracket){
+vector<string> inside_brackets(const string &input, char start_bracket, char finish_bracket){
 	string result;
 	vector<string> res;
 	string curr_str = "";
@@ -45,7 +45,7 @@ vector<string> inside_brackets(string input, char start_bracket, char finish_bra
 }
 
 
-vector<string> music_163_get_songs(string song, string artist) {
+vector<string> music_163_get_songs(const string &song, const string &artist) {
 	struct curl_slist *slist = NULL;
 	string artist_and_song;
 	string bulk_results;
@@ -124,7 +124,7 @@ vector<string> music_163_get_songs(string song, string artist) {
 }
 
 
-struct parsed_lyrics music_163_lyrics_downloader(string trackid) {
+struct parsed_lyrics music_163_lyrics_downloader(const string &trackid) {
 
 	vector<string> results;
 	string all_text;
@@ -219,7 +219,7 @@ struct parsed_lyrics music_163_lyrics_downloader(string trackid) {
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics music_163(string artist,string song) {
+struct parsed_lyrics music_163(const string &artist, const string &song) {
 
 	vector<string> songs_list = music_163_get_songs(song, artist);
 

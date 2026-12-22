@@ -17,11 +17,11 @@ using namespace std;
 
 bool isValidHexaCode(string str);
 
-void set_lyrics(DB_playItem_t *track, string past, string present, string future, string padding);
+void set_lyrics(DB_playItem_t *track, const string &past, const string &present, const string &future, const string &padding);
 
 void sync_or_unsync(bool syncedlyrics);
 
-vector<int> sizelines(DB_playItem_t *track, string lyrics);
+vector<int> sizelines(DB_playItem_t *track, const string &lyrics);
 
 void get_tags();
 

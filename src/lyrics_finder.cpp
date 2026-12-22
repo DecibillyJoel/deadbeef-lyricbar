@@ -22,7 +22,7 @@
 #endif
 
 // Provided by utils.cpp. text_downloader() takes ownership of (and frees) the header list.
-std::string text_downloader(curl_slist *slist, std::string url, std::string post);
+std::string text_downloader(curl_slist *slist, const std::string &url, const std::string &post);
 std::string urlencode(const std::string &s);
 
 using std::string;
@@ -324,7 +324,7 @@ static string normalize_impl(const string &in, size_t &ts_lines, size_t &plain_l
 		for (const Entry &e : timed) {
 			long cs = std::lround(e.t * 100.0);
 			char buf[32];
-			snprintf(buf, sizeof buf, "[%02ld:%02ld.%02ld]", cs / 6000, (cs / 100) % 60, cs % 100);
+			if (snprintf(buf, sizeof buf, "[%02ld:%02ld.%02ld]", cs / 6000, (cs / 100) % 60, cs % 100) < 0) continue;
 			out += buf;
 			out += e.text;
 			out += '\n';
@@ -704,12 +704,12 @@ static vector<Candidate> from_legacy(const char *name, const vector<string> &son
 
 static vector<Candidate> p_megalobiz(const Query &q) {
 	string t = specialforplus(q.title_clean.c_str()), a = specialforplus(q.artist_clean.c_str());
-	return from_legacy("Megalobiz", megalobiz_get_songs(t, a), [](string u) { return megalobiz_lyrics_downloader(u); }, q);
+	return from_legacy("Megalobiz", megalobiz_get_songs(t, a), [](const string &u) { return megalobiz_lyrics_downloader(u); }, q);
 }
 
 static vector<Candidate> p_rclyricsband(const Query &q) {
 	string t = specialforplus(q.title_clean.c_str()), a = specialforplus(q.artist_clean.c_str());
-	return from_legacy("RCLyricsBand", rclyricsband_get_songs(t, a), [](string u) { return rclyricsband_lyrics_downloader(u); }, q);
+	return from_legacy("RCLyricsBand", rclyricsband_get_songs(t, a), [](const string &u) { return rclyricsband_lyrics_downloader(u); }, q);
 }
 #endif
 
@@ -788,6 +788,7 @@ Result find_best(const Query &in, Candidate &out, const Cancel &cancelled, int t
 					if (evaluate(q, c)) good.push_back(std::move(c));
 				}
 			} catch (...) {
+				good.clear();
 			}
 			std::lock_guard<std::mutex> lk(sh->m);
 			for (Candidate &c : good) {

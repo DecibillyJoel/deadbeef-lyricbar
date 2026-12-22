@@ -23,7 +23,7 @@ string htmlEntitiesDecode (string str) {
 	return str;
 }
 
-vector<string> rclyricsband_get_songs(string song,string artist){
+vector<string> rclyricsband_get_songs(const string &song, const string &artist){
     struct curl_slist *slist = NULL;
 	string artist_and_song;
 	string bulk_results;
@@ -79,7 +79,7 @@ struct parsed_lyrics rclyricsband_lyrics_downloader(string url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics rclyricsband(string artist,string song){
+struct parsed_lyrics rclyricsband(const string &artist, const string &song){
 	vector<string> results;
 	cout << "Artist: " << artist << "\n";
 	cout << "Song: " << song << "\n";

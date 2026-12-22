@@ -20,7 +20,7 @@ string urlencode(const string &s) { string o; for (unsigned char c : s) { if (is
 // Mirrors the real contract: text_downloader() takes ownership of the header list and
 // frees it, so handing it the same list twice is a use-after-free. Catch that here.
 static set<curl_slist *> g_freed;
-string text_downloader(curl_slist *slist, string url, string) {
+string text_downloader(curl_slist *slist, const string &url, const string &) {
 	std::lock_guard<std::mutex> lk(g_mx);
 	if (slist && !g_freed.insert(slist).second)
 		CHECK_MSG(false, "text_downloader() given an already-freed header list");

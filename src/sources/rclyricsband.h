@@ -11,9 +11,9 @@ using namespace std;
 
 extern bool syncedlyrics;
 
-vector<string> rclyricsband_get_songs(string song,string artist);
+vector<string> rclyricsband_get_songs(const string &song, const string &artist);
 
-struct parsed_lyrics rclyricsband(string artist, string song);
+struct parsed_lyrics rclyricsband(const string &artist, const string &song);
 
 struct parsed_lyrics rclyricsband_lyrics_downloader(string url);
 

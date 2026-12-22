@@ -13,10 +13,10 @@ using namespace std;
 
 extern bool syncedlyrics;
 
-struct parsed_lyrics lrclib(string artist, string song, string album);
+struct parsed_lyrics lrclib(const string &artist, const string &song, const string &album);
 
-struct parsed_lyrics lrclib_lyrics_downloader(string trackid);
+struct parsed_lyrics lrclib_lyrics_downloader(const string &trackid);
 
-vector<string> lrclib_get_songs(string song, string artist, string album, int duration);
+vector<string> lrclib_get_songs(const string &song, const string &artist, const string &album, int duration);
 
 #endif

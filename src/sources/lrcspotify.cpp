@@ -71,7 +71,7 @@ string get_token(){
 	return token;
 }
 
-vector<string> spotify_get_songs(string song,string artist){
+vector<string> spotify_get_songs(const string &song, const string &artist){
 	struct curl_slist *slist = NULL;
 	vector<string> songs_clear;
 	string bearer = "authorization: Bearer ";
@@ -121,7 +121,7 @@ vector<string> spotify_get_songs(string song,string artist){
 	return songs_clear;
 }
 
-struct parsed_lyrics spotify_lyrics_downloader(string trackid){
+struct parsed_lyrics spotify_lyrics_downloader(const string &trackid){
 	struct curl_slist *slist = NULL;
 	string bearer = "authorization: Bearer ";
 	string bearer_token = bearer + get_token();
@@ -169,7 +169,7 @@ struct parsed_lyrics spotify_lyrics_downloader(string trackid){
 
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics spotify(string artist,string song) {
+struct parsed_lyrics spotify(const string &artist, const string &song) {
 
 	vector<string> songs_list = spotify_get_songs(song,artist);
 

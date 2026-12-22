@@ -48,7 +48,7 @@ string token() {
 	if (!t.empty()) {
 		std::lock_guard<std::mutex> lk(c.m);
 		c.value = t;
-		c.expires_ms = now_ms() + 10 * 60 * 1000;
+		c.expires_ms = now_ms() + 10LL * 60 * 1000;
 	}
 	return t;
 }

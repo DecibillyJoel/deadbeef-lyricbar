@@ -69,7 +69,7 @@ static void apply_lyrics(DB_playItem_t *track, const string &past, const string 
 }
 
 // Thread-safe: may be called from any thread; the track is ref'd until the idle callback runs.
-void set_lyrics(DB_playItem_t *track, string past, string present, string future, string padding) {
+void set_lyrics(DB_playItem_t *track, const string &past, const string &present, const string &future, const string &padding) {
 	if (!ui_alive || !track) return;
 	deadbeef->pl_item_ref(track);
 	signal_idle().connect_once([track, past, present, future, padding] {
@@ -83,7 +83,7 @@ void set_lyrics(DB_playItem_t *track, string past, string present, string future
 }
 
 // Measure line heights. All GTK access runs on the main thread; the caller only waits for the result.
-vector<int> sizelines(DB_playItem_t *track, string lyrics) {
+vector<int> sizelines(DB_playItem_t *track, const string &lyrics) {
 	if (!ui_alive || !track) return {};
 	auto prom = std::make_shared<std::promise<vector<int>>>();
 	auto fut = prom->get_future();
@@ -92,7 +92,9 @@ vector<int> sizelines(DB_playItem_t *track, string lyrics) {
 	signal_idle().connect_once([track, lyrics, prom] {
 		try {
 			apply_lyrics(track, lyrics, "", "", "");
-		} catch (...) {}
+		} catch (const std::exception &e) {
+			cerr << "lyricbar: " << e.what() << endl;
+		}
 		// Let GTK lay out the new text before measuring it.
 		Glib::signal_timeout().connect_once([track, prom] {
 			vector<int> values;
@@ -319,6 +321,8 @@ int message_handler(struct ddb_gtkui_widget_s*, uint32_t id, uintptr_t ctx, uint
 			else deadbeef->pl_item_unref(event->track);
 			break;
 		}
+		default:
+			break;
 	}
 	return 0;
 }

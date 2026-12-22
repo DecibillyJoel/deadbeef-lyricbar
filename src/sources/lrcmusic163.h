@@ -13,10 +13,10 @@ using namespace std;
 
 extern bool syncedlyrics;
 
-struct parsed_lyrics music_163(string artist, string song);
+struct parsed_lyrics music_163(const string &artist, const string &song);
 
-struct parsed_lyrics music_163_lyrics_downloader(string trackid);
+struct parsed_lyrics music_163_lyrics_downloader(const string &trackid);
 
-vector<string> music_163_get_songs(string song,string artist);
+vector<string> music_163_get_songs(const string &song, const string &artist);
 
 #endif

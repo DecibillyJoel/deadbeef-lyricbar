@@ -79,7 +79,7 @@ inline std::string lrc_time(double secs) {
 	if (secs < 0) secs = 0;
 	long cs = std::lround(secs * 100.0);
 	char buf[32];
-	std::snprintf(buf, sizeof buf, "%02ld:%02ld.%02ld", cs / 6000, (cs / 100) % 60, cs % 100);
+	if (std::snprintf(buf, sizeof buf, "%02ld:%02ld.%02ld", cs / 6000, (cs / 100) % 60, cs % 100) < 0) return "";
 	return buf;
 }
 

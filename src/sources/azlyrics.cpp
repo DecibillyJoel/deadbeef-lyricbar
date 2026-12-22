@@ -7,7 +7,7 @@
 
 using namespace std;
 
-vector<string> azlyrics_get_songs(string song,string artist){
+vector<string> azlyrics_get_songs(const string &song, const string &artist){
 	string artist_and_song;
 	string bulk_results;
 	vector<string> results;
@@ -45,7 +45,7 @@ vector<string> azlyrics_get_songs(string song,string artist){
 	return artists_and_songs;
 }
 
-struct parsed_lyrics azlyrics_lyrics_downloader(string url){
+struct parsed_lyrics azlyrics_lyrics_downloader(const string &url){
 	vector<string> results;
 	struct curl_slist *slist = NULL;
 	string string_lyrics = "";
@@ -66,7 +66,7 @@ struct parsed_lyrics azlyrics_lyrics_downloader(string url){
 }
 // ------------------------------------- MAIN ------------------------------------------- 
 
-struct parsed_lyrics azlyrics(string artist,string song) {
+struct parsed_lyrics azlyrics(const string &artist, const string &song) {
 
 	struct parsed_lyrics string_lyrics = {"",false};
 	vector<string> results;

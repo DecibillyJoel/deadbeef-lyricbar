@@ -56,17 +56,17 @@ void cancel_synced_lyrics_listener();
 
 struct parsed_lyrics get_lyrics_from_metadata(DB_playItem_t *track);
 
-void save_meta_data(DB_playItem_t *playing_song, struct parsed_lyrics lyrics);
+void save_meta_data(DB_playItem_t *playing_song, const struct parsed_lyrics &lyrics);
 
 int mkpath(const std::string &name, mode_t mode);
 
 string replace_string(std::string subject, const std::string& search, const std::string& replace);
 
-vector<string> split(string s, string delimiter);
+vector<string> split(const string &s, const string &delimiter);
 
 size_t WriteCallback(void *contents, size_t size, size_t nmemb, void *userp);
 
-string text_downloader(curl_slist *slist, string url, string post);
+string text_downloader(curl_slist *slist, const string &url, const string &post);
 
 extern "C" {
 #endif // __cplusplus

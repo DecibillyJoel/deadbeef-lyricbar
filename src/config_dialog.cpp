@@ -173,7 +173,7 @@ void	on_Background_color_color_set (GtkColorButton *c) {
 	Green = color.green*255 + 0.5;
 	Blue = color.blue*255 + 0.5;
 	char hexColor[8];
-    std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue);
+    if (std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue) < 0) return;
 	deadbeef->conf_set_str("lyricbar.backgroundcolor", hexColor);
 }
 
@@ -185,7 +185,7 @@ void	on_Highlight_color_color_set (GtkColorButton *c) {
 	Green = color.green*255 + 0.5;
 	Blue = color.blue*255 + 0.5;
 	char hexColor[8];
-    std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue);
+    if (std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue) < 0) return;
 	deadbeef->conf_set_str("lyricbar.highlightcolor", hexColor);
 	}
 
@@ -197,7 +197,7 @@ void	on_Text_color_color_set (GtkColorButton *c) {
 	Green = color.green*255 + 0.5;
 	Blue = color.blue*255 + 0.5;
 	char hexColor[8];
-    std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue);
+    if (std::snprintf(hexColor, sizeof hexColor, "#%02x%02x%02x", Red, Green, Blue) < 0) return;
 	deadbeef->conf_set_str("lyricbar.regularcolor", hexColor);
 	}
 
@@ -267,7 +267,7 @@ void	on_OK_clicked (GtkButton *b, gpointer user_data) {
 
 void set_chooser_color(GtkColorButton *chooser, const char *hexColor ){
 	unsigned int red, green, blue;
-	sscanf(hexColor, "#%02x%02x%02x", &red, &green, &blue);
+	if (sscanf(hexColor, "#%02x%02x%02x", &red, &green, &blue) != 3) return;
 	double Double_red = red;
 	Double_red = Double_red/255;
 	double Double_green = green;
@@ -423,7 +423,7 @@ int on_button_config (GtkMenuItem *menuitem, gpointer user_data) {
 //---------------------------------------------------------------------
 
 // Function to remove special characters.
-string specialtoplus(string text) {;
+string specialtoplus(const string &text) {;
     // Change all of this: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ" to next line
 	string non_diacritic = "AAAAAAECEEEEIIIIDNOOOOOx0UUUUYPsaaaaaaeceeeeiiiiOnooooo/0uuuuypy";
 	string result;
@@ -546,7 +546,9 @@ static void run_search(GtkTreeStore *store, WinCtx *win, const char *source, std
 	vector<string> found;
 	try { found = fn(); } catch (const std::exception &e) {
 		cerr << "lyricbar: " << source << " search failed: " << e.what() << endl;
-	} catch (...) {}
+	} catch (...) {
+		cerr << "lyricbar: " << source << " search failed: unknown error" << endl;
+	}
 	populate_tree_view(std::move(found), source, store, held);
 	unref_win(held);
 }
@@ -703,7 +705,7 @@ int on_button_search (GtkMenuItem *menuitem, gpointer user_data) {
 //******************* EditWindow **************************************
 //---------------------------------------------------------------------
 
-void splitstr(string text, string delimiter = " ") {
+void splitstr(const string &text, const string &delimiter = " ") {
     int start = 0;
     int end = text.find(delimiter);
     while (end != -1) {
@@ -746,7 +748,7 @@ string apply_delay(string lyrics, int delay){
 	return lyrics_delayed;
 }
 
-void update_text_textview(string text) {
+void update_text_textview(const string &text) {
 	GtkTextIter Start_iter, Finish_iter;
 	gtk_text_buffer_get_start_iter(GTK_TEXT_BUFFER(refBuffer), &Start_iter);
 	gtk_text_buffer_get_end_iter (GTK_TEXT_BUFFER(refBuffer), &Finish_iter);
@@ -775,7 +777,7 @@ int power(int base, int exponent) {
 	return result;
 }
 
-string apply_offset(string lyrics) {
+string apply_offset(const string &lyrics) {
 
 	string offset = "[offset:";
 	string squarebracket = "]";
@@ -816,7 +818,7 @@ void	on_Backward_clicked (GtkButton *b) {
     deadbeef->pl_lock();
 	float percent = deadbeef->playback_get_pos();
 	if (percent > 0.5){
-		deadbeef->playback_set_pos( percent - 0.5 );
+		deadbeef->playback_set_pos( percent - 0.5f );
 	}
 	deadbeef->pl_unlock();
 }
@@ -829,7 +831,7 @@ void	on_Forward_clicked (GtkButton *b) {
     deadbeef->pl_lock();
 	float percent = deadbeef->playback_get_pos();
 	if (percent < 99.5){
-		deadbeef->playback_set_pos( percent + 0.5 );
+		deadbeef->playback_set_pos( percent + 0.5f );
 	}
 	deadbeef->pl_unlock();
 }
@@ -855,8 +857,8 @@ void	on_Apply_offset_clicked (GtkButton *b) {
 gchar *actual_track_time() {
 	gchar *text;
 	float pos = deadbeef->streamer_get_playpos();
-	int minutes = pos / 60;
-	pos = pos - minutes*60;
+	int minutes = static_cast<int>(pos / 60);
+	pos = pos - static_cast<float>(minutes) * 60.0f;
 	if (minutes < 10){
  		text = g_strdup_printf ("0%i:%05.2f", minutes,pos);
 	}

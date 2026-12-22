@@ -36,7 +36,11 @@ struct Value {
 
 	std::string str(const std::string &def = "") const {
 		if (type == Str) return s;
-		if (type == Num) { char buf[40]; snprintf(buf, sizeof buf, "%.0f", n); return buf; }
+		if (type == Num) {
+			char buf[40];
+			if (snprintf(buf, sizeof buf, "%.0f", n) < 0) return def;
+			return buf;
+		}
 		return def;
 	}
 	double num(double def = 0) const {

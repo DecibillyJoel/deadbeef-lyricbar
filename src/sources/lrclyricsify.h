@@ -11,9 +11,9 @@ using namespace std;
 
 extern bool syncedlyrics;
 
-string spotify(string artist, string song);
+string spotify(const string &artist, const string &song);
 
-vector<string> spotify_get_songs(string song,string artist);
+vector<string> spotify_get_songs(const string &song, const string &artist);
 
 string lyrics_downloader(string trackid);
 

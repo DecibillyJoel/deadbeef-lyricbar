@@ -18,7 +18,7 @@ using namespace std;
 
 // Function to capture html.
 
-void get_page(string url , const char* file_name) {
+void get_page(const string &url, const char* file_name) {
 
 	CURL* easyhandle = curl_easy_init();
 	curl_easy_setopt( easyhandle, CURLOPT_URL, url.c_str() ) ;
@@ -31,7 +31,7 @@ void get_page(string url , const char* file_name) {
     curl_easy_setopt (easyhandle, CURLOPT_SSL_VERIFYPEER, 0);
     curl_easy_setopt (easyhandle, CURLOPT_SSL_VERIFYHOST, 0);
     curl_easy_setopt (easyhandle, CURLOPT_SSLVERSION, 3); // not sure if this line is needed, and whether it would do any good
-	fclose(file);
+	if (fclose(file) != 0) cerr << "lyricbar: failed to close " << file_name << endl;
 }
 
 string syair(ifstream &file, ofstream &outFile, string artisttitle){

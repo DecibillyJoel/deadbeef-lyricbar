@@ -169,8 +169,8 @@ static void write_synced(DB_playItem_t *it, const sync_state &st, int &previous_
 			if (pad > 0) previous_pad = pad;
 		}
 
-		size_t sidx = (size_t)(presentpos - top + 5);
-		if ((presentpos - top) > 0 && (size_t)(presentpos + 1) < l.position.size() && sidx < sizes.size()) {
+		size_t sidx = static_cast<size_t>(presentpos - top) + 5;
+		if ((presentpos - top) > 0 && static_cast<size_t>(presentpos) + 1 < l.position.size() && sidx < sizes.size()) {
 			minimuntopad = presentpos - top;
 			double span = l.position[presentpos+1] - l.position[presentpos];
 			if (span > 0) {
@@ -208,7 +208,7 @@ static void thread_listener(DB_playItem_t *track, shared_ptr<sync_state> st, uns
 }
 
 // Parse `lyrics`, measure line sizes on the UI thread, start the listener. Thread owns a ref on `track`.
-void chopset_lyrics(DB_playItem_t *track, string lyrics) {
+void chopset_lyrics(DB_playItem_t *track, const string &lyrics) {
 	auto st = make_shared<sync_state>();
 	st->lrc = lyric2vector(lyrics);
 
@@ -247,7 +247,7 @@ void chopset_lyrics(DB_playItem_t *track, string lyrics) {
 //---------------------------------------------------------------------
 
 //	Function to save lyrics to tag.
-void save_meta_data(DB_playItem_t *playing_song, struct parsed_lyrics lyrics){
+void save_meta_data(DB_playItem_t *playing_song, const struct parsed_lyrics &lyrics){
 
 	deadbeef->pl_lock();
 	// Be sure it's UTF-8.
@@ -341,7 +341,7 @@ size_t WriteCallback(void *contents, size_t size, size_t nmemb, void *userp) {
 }
 
 // Function to split strings.
-vector<string> split(string s, string delimiter) {
+vector<string> split(const string &s, const string &delimiter) {
     size_t pos_start = 0, pos_end, delim_len = delimiter.length();
     string token;
     vector<string> res;
@@ -356,7 +356,7 @@ vector<string> split(string s, string delimiter) {
 }
 
 // Function to parse webpages. Takes ownership of (and frees) `slist`.
-string text_downloader(curl_slist *slist, string url, string post) {
+string text_downloader(curl_slist *slist, const string &url, const string &post) {
 	CURL *curl_handle;
 	curl_handle = curl_easy_init();
 	string readBuffer = "";
@@ -427,7 +427,7 @@ struct parsed_lyrics get_lyrics_next_to_file(DB_playItem_t *track) {
 	if (trackstring.empty() || trackstring.find("://") != string::npos)
 		return {"", false};
 	size_t lastindex = trackstring.find_last_of(".");
-	trackstring = trackstring.substr(0, lastindex);
+	if (lastindex != string::npos) trackstring.resize(lastindex);
 	infile.open(trackstring + ".lrc", ios_base::in);
 	if (!infile.is_open()){
 	    infile.clear();
@@ -457,7 +457,7 @@ struct parsed_lyrics get_lyrics_from_metadata(DB_playItem_t *track) {
 }
 
 
-void save_next_to_file(DB_playItem_t *track, struct parsed_lyrics lyrics) {
+void save_next_to_file(DB_playItem_t *track, const struct parsed_lyrics &lyrics) {
 	deadbeef->pl_lock();
 	const char *track_location = deadbeef->pl_find_meta(track, ":URI");
 	string trackstring = track_location ? track_location : "";
@@ -466,7 +466,7 @@ void save_next_to_file(DB_playItem_t *track, struct parsed_lyrics lyrics) {
 		return;
 	ofstream outfile;
 	size_t lastindex = trackstring.find_last_of(".");
-	trackstring = trackstring.substr(0, lastindex);
+	if (lastindex != string::npos) trackstring.resize(lastindex);
 	
 	if (lyrics.sync == true) {
 		try {
